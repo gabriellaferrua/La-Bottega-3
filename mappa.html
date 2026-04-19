@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mappa della Bottega</title>
+    <style>
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+            font-family: 'Georgia', serif; 
+            background-image: url("sfondo.jpg"); 
+            background-size: cover; 
+            background-position: center;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        h1 { 
+            color: #FFD700; 
+            text-shadow: 3px 3px 12px #000; 
+            margin-top: 20px; 
+            text-transform: uppercase; 
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .mappa-container { 
+            position: relative; 
+            width: 90%; 
+            height: 80%; 
+            margin-top: 20px; 
+        }
+
+        .punto-interattivo { 
+            position: absolute; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            cursor: pointer; 
+            width: 150px; 
+            transition: transform 0.2s ease-in-out; 
+        }
+
+        .punto-interattivo:hover { transform: scale(1.1); }
+
+        .icona-cerchio { 
+            width: 70px; 
+            height: 70px; 
+            border-radius: 50%; 
+            border: 4px solid #8b4513; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 35px; 
+            background: #FFD700; 
+            box-shadow: 0 0 15px rgba(0,0,0,0.6); 
+        }
+
+        .etichetta { 
+            background: rgba(0,0,0,0.85); 
+            color: #FFD700; 
+            padding: 6px; 
+            border-radius: 5px; 
+            margin-top: 8px; 
+            font-size: 11px; 
+            font-weight: bold; 
+            border: 1px solid #FFD700; 
+            width: 100%; 
+            text-align: center; 
+            text-transform: uppercase;
+        }
+
+        /* COORDINATE HOTSPOT */
+        .pos1 { top: 10%; left: 10%; } 
+        .pos2 { top: 10%; left: 40%; } 
+        .pos3 { top: 10%; left: 70%; }
+        .pos4 { top: 40%; left: 70%; } 
+        .pos5 { top: 40%; left: 40%; } 
+        .pos6 { top: 40%; left: 10%; }
+        .pos7 { top: 75%; left: 40%; }
+
+        /* MENU POPUP PUNTO 2 (REGOLE) */
+        #menu-regole {
+            display: none; 
+            position: fixed; 
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%);
+            background: rgba(20, 20, 20, 0.98); 
+            border: 3px solid #FFD700; 
+            padding: 30px; 
+            z-index: 1000; 
+            border-radius: 15px; 
+            text-align: center; 
+            box-shadow: 0 0 60px #000; 
+            min-width: 350px;
+        }
+
+        .link-regola {
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 12px;
+            color: #FFF; 
+            text-decoration: none; 
+            padding: 15px; 
+            font-weight: bold; 
+            border-bottom: 1px solid #444; 
+            transition: 0.3s; 
+            font-size: 1.1rem; 
+            text-transform: uppercase;
+        }
+
+        .link-regola:hover { 
+            color: #FFD700; 
+            background: rgba(255,215,0,0.1); 
+        }
+
+        .btn-chiudi { 
+            margin-top: 20px; 
+            background: #8b0000; 
+            color: white; 
+            border: 2px solid #FFD700; 
+            padding: 10px 20px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            border-radius: 5px; 
+            text-transform: uppercase; 
+        }
+    </style>
+    <script>
+        function mostraRegole() { document.getElementById('menu-regole').style.display = 'block'; }
+        function chiudiRegole() { document.getElementById('menu-regole').style.display = 'none'; }
+    </script>
+</head>
+<body>
+
+    <h1>Apri in ordine i seguenti hotspot</h1>
+
+    <div class="mappa-container">
+        <div class="punto-interattivo pos1" onclick="location.href='video.html'">
+            <div class="icona-cerchio">📜</div>
+            <div class="etichetta">1. LA SFIDA</div>
+        </div>
+
+        <div class="punto-interattivo pos2" onclick="mostraRegole()">
+            <div class="icona-cerchio">🔨</div>
+            <div class="etichetta">2. LE REGOLE</div>
+        </div>
+
+        <div class="punto-interattivo pos3" onclick="location.href='vetrate.html'">
+            <div class="icona-cerchio">🏵️</div>
+            <div class="etichetta">3. LE VETRATE</div>
+        </div>
+
+        <div class="punto-interattivo pos4" onclick="window.open('pannello1.html'); window.open('pannello2.html');">
+            <div class="icona-cerchio">📖</div>
+            <div class="etichetta">4. LA PROPOSTA</div>
+        </div>
+
+        <div class="punto-interattivo pos5" onclick="location.href='ruoli.html'">
+            <div class="icona-cerchio">👨‍🔧</div>
+            <div class="etichetta">5. I RUOLI</div>
+        </div>
+
+        <div class="punto-interattivo pos6" onclick="location.href='assemblea.html'">
+            <div class="icona-cerchio">👥</div>
+            <div class="etichetta">6. L'ASSEMBLEA</div>
+        </div>
+
+        <div class="punto-interattivo pos7" onclick="location.href='verita.html'">
+            <div class="icona-cerchio">🔑</div>
+            <div class="etichetta">7. IL MOMENTO DELLA VERITÀ</div>
+        </div>
+    </div>
+
+    <div id="menu-regole">
+        <h3 style="color: #FFD700; text-transform: uppercase;">Documenti della Gilda</h3>
+        
+        <a href="https://canva.link/4yg3ajpwwjdevu8" target="_blank" class="link-regola">📜 Statuto</a>
+        
+        <a href="https://canva.link/9r97uqxxbxiac8g" target="_blank" class="link-regola">🛠️ Istruzioni</a>
+        
+        <a href="REGOLE SEMPLICI 2.jpg.jpg" target="_blank" class="link-regola">👁️ Regole Semplici</a>
+        
+        <button class="btn-chiudi" onclick="chiudiRegole()">CHIUDI</button>
+    </div>
+
+</body>
+</html>
